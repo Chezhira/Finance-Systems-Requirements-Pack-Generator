@@ -41,7 +41,9 @@ def test_sample_generation_smoke() -> None:
 
 
 def test_streamlit_process_map_source_is_secondary_and_collapsed() -> None:
-    streamlit_app = AppTest.from_file("app.py", default_timeout=30).run()
+    streamlit_app = AppTest.from_file(
+        str(Path(__file__).resolve().parents[1] / "app.py"), default_timeout=30
+    ).run()
     streamlit_app.button[0].click().run()
 
     assert not streamlit_app.exception
